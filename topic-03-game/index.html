@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111815">
+  <title>Три двери</title>
+  <link rel="icon" type="image/png" href="./assets/retro/book.png">
+  <link rel="preload" href="./assets/retro/hero-run.png" as="image">
+  <link rel="preload" href="./assets/retro/hero-hit.png" as="image">
+  <link rel="preload" href="./assets/retro/guard-idle.png" as="image">
+  <link rel="preload" href="./assets/retro/guard-fire.png" as="image">
+  <link rel="preload" href="./assets/retro/blood.png" as="image">
+  <link rel="stylesheet" href="./style.css?v=timer-visible">
+  <script src="./game.js?v=timer-visible" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="masthead">
+      <div>
+        <p class="subject">Промышленная собственность</p>
+        <h1>Три двери</h1>
+      </div>
+      <button class="sound-toggle" type="button" aria-pressed="true" aria-label="Звук" id="sound">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 9h4l5-4v14l-5-4h-4z"/>
+          <path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7m2.5-9.5a8.5 8.5 0 0 1 0 12"/>
+          <path class="sound-off" d="m16 10 4 4m0-4-4 4"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="game-grid" aria-label="Игра">
+      <div class="room" id="room">
+        <div class="walls" aria-hidden="true">
+          <span class="wall north-west"></span><span class="wall north-east"></span>
+          <span class="wall west-upper"></span><span class="wall west-lower"></span>
+          <span class="wall east-upper"></span><span class="wall east-lower"></span>
+          <span class="wall south"></span>
+        </div>
+        <div class="round-badge" id="round">Раунд 1 из 10</div>
+        <div class="round-badge round-timer" id="timer" role="timer" aria-label="Оставшееся время" hidden>
+          <span class="timer-label" aria-hidden="true">Время</span>
+          <span class="timer-value" id="timer-value"></span>
+        </div>
+        <img class="book" src="./assets/retro/book.png" alt="Учебник «Интеллектуальная собственность»" title="Интеллектуальная собственность">
+        <button class="door door-left" type="button" disabled>
+          <span class="door-frame"><span class="door-panel"></span></span><span class="door-letter">А</span>
+        </button>
+        <button class="door door-top" type="button" disabled>
+          <span class="door-frame"><span class="door-panel"></span></span><span class="door-letter">Б</span>
+        </button>
+        <button class="door door-right" type="button" disabled>
+          <span class="door-frame"><span class="door-panel"></span></span><span class="door-letter">В</span>
+        </button>
+        <div class="hero" id="hero" aria-hidden="true"><span class="sprite"></span></div>
+        <div class="cutscene" id="cutscene" aria-hidden="true" hidden>
+          <div class="cutscene-wall"><span class="cutscene-door"></span></div>
+          <div class="cutscene-hero"><span class="sprite"></span></div>
+          <div class="cutscene-guard"><span class="sprite"></span></div>
+          <span class="blood"></span>
+          <span class="shot-flash"></span>
+        </div>
+        <div class="blackout" id="blackout" aria-hidden="true" hidden>
+          <span class="blackout-eyes"></span>
+          <div class="blackout-guard"><span class="sprite"></span></div>
+        </div>
+      </div>
+
+      <section class="quiz" aria-labelledby="question">
+        <div class="progress" id="progress" aria-hidden="true"></div>
+        <p class="instruction" id="instruction" role="status">Выбери дверь с правильным ответом</p>
+        <h2 id="question" tabindex="-1">Загружаем вопросы…</h2>
+        <div class="options" id="options"></div>
+        <button class="restart" type="button" id="restart" hidden>Играть снова</button>
+        <noscript>Включите JavaScript, чтобы начать игру.</noscript>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
