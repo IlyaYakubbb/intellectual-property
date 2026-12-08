@@ -2,7 +2,7 @@
 
 const letters = ["А", "Б", "В"];
 const doorNames = ["слева", "сверху", "справа"];
-const roundSeconds = [24, 21, 18, 16, 14, 12, 10, 8, 6, 4];
+const roundSeconds = [21, 19, 17, 16, 14, 12, 10, 8, 6, 4];
 const positions = [
   { approach: [21, 53], entrance: [4, 53], facing: -1 },
   { approach: [50, 32], entrance: [50, 8], facing: 1 },
@@ -160,7 +160,7 @@ function showRound(moveFocus) {
 
 function startAttempt(moveFocus) {
   round = 0;
-  attempt = questions.map(item => ({
+  attempt = shuffle([...questions]).map(item => ({
     question: item.question,
     choices: shuffle(item.answers.map((text, index) => ({
       text,
